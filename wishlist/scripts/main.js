@@ -1,5 +1,5 @@
 const url =
-  "https://opensheet.vercel.app/11_IF6m6s-oHl4Mq0xLWJ5NYAfh8S1VJEkzWqzMkv2Lw/birthday";
+  "https://opensheet.elk.sh/11_IF6m6s-oHl4Mq0xLWJ5NYAfh8S1VJEkzWqzMkv2Lw/birthday";
 
 // $.get(url, function (data) {
 //   let date = new Date(data.feed.updated.$t);
