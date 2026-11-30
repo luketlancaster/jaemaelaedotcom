@@ -1,27 +1,7 @@
 const url =
   "https://opensheet.elk.sh/11_IF6m6s-oHl4Mq0xLWJ5NYAfh8S1VJEkzWqzMkv2Lw/birthday";
 
-// $.get(url, function (data) {
-//   let date = new Date(data.feed.updated.$t);
-//   $("#date").text(`Last Updated: ${date.toLocaleDateString()}`);
-//   data.feed.entry.forEach((item) => {
-//     // BIZ RULE: don't display purchased items
-//     if (!item.gsx$purchased.$t) {
-//       appendToDom({
-//         url: item.gsx$url.$t,
-//         displayName: item.gsx$displayname.$t,
-//         purchased: item.gsx$purchased.$t,
-//         priority: item.gsx$priority.$t,
-//       });
-//     }
-//   });
-// });
-
-fetch(url)
-  .then((res) => res.json())
-  .then((data) => {
-    data.forEach((row) => appendToDom(row));
-  });
+const list = document.getElementById("ul");
 
 const appendToDom = (element) => {
   if (element.purchased) return;
@@ -31,5 +11,11 @@ const appendToDom = (element) => {
             <p class="priority">${element.priority ? element.priority : ""}</p>
         </li>`;
 
-  $("#ul").append(link);
+  list.insertAdjacentHTML("beforeend", link);
 };
+
+fetch(url)
+  .then((res) => res.json())
+  .then((data) => {
+    data.forEach((row) => appendToDom(row));
+  });
